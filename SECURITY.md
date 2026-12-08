@@ -1,0 +1,2 @@
+# Privacy and limitations
+Image processing occurs in browser memory without network requests, tracking or account creation. Canvas re-encoding does not intentionally preserve original metadata; this is not a forensic sanitisation guarantee. Browser and operating-system storage behaviour is outside the app's control. Use trusted images, protect downloaded files, and never attach identity documents to bug reports. Report security issues privately via GitHub where available.
