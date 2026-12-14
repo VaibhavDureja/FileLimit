@@ -1,1 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FileLimit</title><link rel="stylesheet" href="style.css"></head><body><main><header><p class="kicker">PRIVATE / LOCAL / NO UPLOADS</p><h1>FileLimit</h1><p>Make images fit application portal limits without sending your files anywhere.</p></header><section><label for="files">Choose images (up to 20)</label><input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" multiple><div class="settings"><label>Maximum size (KB, 1 KB = 1000 bytes)<input id="target" type="number" min="2" max="25000" value="100"></label><label>Maximum width (px)<input id="width" type="number" min="1" max="8000" value="2000"></label><label>Maximum height (px)<input id="height" type="number" min="1" max="8000" value="2000"></label></div><label class="check"><input type="checkbox" id="shrink" checked> Allow additional resizing to reach size limit</label><button id="run">Compress images</button><p id="status" role="status"></p></section><section><h2>Results</h2><div id="results"></div></section><p class="note">Output is JPEG only. Transparent areas become white; animated images become a still image. Original files are never changed. This tool does not verify passport photo or other official document requirements. Check image quality and dimensions before uploading.</p></main><script src="compress.js"></script><script src="ui.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Image compressor · FileLimit</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a class="brand" href="./index.html"><span aria-hidden="true">⇣</span> FileLimit</a>
+      <nav aria-label="File tools"><a href="./index.html" aria-current="page">Images</a><a href="./video.html">Video</a></nav>
+    </header>
+    <div class="intro">
+      <h1>Compress images</h1>
+      <p>Resize, convert and compress photos to meet your upload limit. Your files stay on your device.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel">
+        <div class="panel-heading"><h2>Image settings</h2></div>
+        <label class="file-control" for="files">Choose images <small>Up to 20 files. 25 MB per image.</small></label>
+        <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp" multiple>
+        <div class="settings">
+          <label>Maximum size (KB)<input id="target" type="number" min="2" max="25000" value="100"></label>
+          <label>Output format<select id="format"><option value="jpeg">JPEG</option><option value="webp">WebP</option><option value="png">PNG</option></select></label>
+          <label>Maximum width (px)<input id="width" type="number" min="1" max="8000" value="2000"></label>
+          <label>Maximum height (px)<input id="height" type="number" min="1" max="8000" value="2000"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="shrink" checked> Allow further resizing to meet the size limit</label>
+        <button id="run" type="button">Compress images</button>
+        <p id="status" class="status" role="status"></p>
+      </section>
+      <section class="panel results-panel">
+        <div class="panel-heading"><h2>Results</h2></div>
+        <div id="results"></div>
+      </section>
+    </div>
+    <p class="note">1 KB = 1,000 bytes. JPEG uses a white background for transparent areas. Animated images become stills. <a href="https://github.com/VaibhavDureja/FileLimit">Source on GitHub</a>.</p>
+  </main>
+  <script src="./compress.js"></script>
+  <script src="./ui.js"></script>
+</body>
+</html>

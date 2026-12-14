@@ -1,35 +1,53 @@
 # FileLimit
 
-**Smaller images. No uploads.** An offline browser tool for meeting maximum image sizes on application portals, job forms and other websites.
+Resize, convert and compress files to meet upload limits. Images and videos
+are processed by your browser.
 
-[![Tests](https://github.com/VaibhavDureja/FileLimit/actions/workflows/tests.yml/badge.svg)](https://github.com/VaibhavDureja/FileLimit/actions/workflows/tests.yml)
+[Open FileLimit](https://vaibhavdureja.github.io/RotaSync/filelimit/) · [Open the video compressor](https://vaibhavdureja.github.io/RotaSync/filelimit/video.html) · [GitHub checks](https://github.com/VaibhavDureja/FileLimit/actions/workflows/tests.yml)
 
-## Get started
+## Images
 
-1. Download and extract this repository using **Code → Download ZIP**.
-2. Open index.html in a modern browser with Canvas and createImageBitmap support.
-3. Select up to 20 local images, set your maximum size and pixel dimensions, and click Compress images.
-4. Review the reported byte count and dimensions. Download individual JPEG results.
+Choose up to 20 images, set a maximum size and dimensions, and export to JPEG,
+WebP or PNG. The tool preserves the aspect ratio and checks each encoded file's
+actual size before offering a download. It can reduce the dimensions further
+if you allow it.
 
-## Features
+JPEG replaces transparency with white. PNG and WebP retain transparency when
+the browser supports encoding them. Animated images become still images.
+Inputs are limited to 25 MB each and the output canvas is capped at 16 megapixels.
+1 KB is 1,000 bytes.
 
-- Custom maximum file size, using decimal KB (1 KB = 1,000 bytes).
-- Aspect-ratio-preserving resizing, without upscaling.
-- Iterative JPEG quality selection and optional additional downscaling.
-- Batch processing with individual results and errors.
-- Only offers a download if the actual encoded size meets the limit.
-- No backend, paid APIs, analytics or external libraries.
+## Video
 
-## Limitations
+1. Choose an MP4, MOV or WebM file up to 200 MB and 10 minutes.
+2. Set the maximum size, optional trim times, and output resolution.
+3. Choose MP4 or WebM, or let FileLimit select an available encoder.
+4. Click **Compress video**, review the result, and download it.
 
-This version exports JPEG only; transparency becomes white and animation is not preserved. Input decoding depends on browser support. The input limit is 25 MB per file and the working canvas is capped at 16 megapixels. The browser must still decode the original image, so very large images may exhaust memory. Target sizes or dimensional requirements may be impossible to meet; the application reports failure rather than supplying an oversized file. Max dimensions are bounds, not exact dimensions.
+The output is re-encoded locally via WebCodecs. A video over the selected
+limit is retried at a smaller resolution and bitrate. FileLimit only offers a
+download when the actual encoded file meets the limit. Choose a shorter clip
+or a larger limit if the requested size is too small. 1 MB is 1,000,000 bytes.
 
-Re-encoding does not intentionally copy original metadata, but is not a forensic sanitisation guarantee. The tool does not verify passport-photo composition, identity document rules or PDF requirements.
+Video requires HTTPS or localhost and a browser with compatible video and
+audio codecs, such as a recent version of Chrome or Edge. Available MP4 (H.264
+and AAC) and WebM (VP9 and Opus) encoders vary by browser and device. Only the
+main video and audio tracks are used. The output has no subtitle tracks.
 
 ## Development
 
-Run `node --test compress.test.cjs` on Node.js 22. Six core tests cover sizing, quality search and failure paths using synthetic encoders. See Actions for actual results. Browser Canvas encoding and download behaviour require manual testing.
+Use Node.js 24 and run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Vite prints the local address. Run `npm test` for the core tests or
+`npm run build` to produce the static site in `dist/`. Image compression can
+also be used offline by opening the source `index.html` directly in a browser.
 
 [Contributing](CONTRIBUTING.md) · [Privacy](SECURITY.md)
 
-MIT licensed · Maintained by Vaibhav Dureja · v0.1.0 source release.
+FileLimit is MIT licensed. [Mediabunny 1.66.7 source](https://github.com/Vanilagy/mediabunny/tree/58f25e184a75d9a83406c5d2e5c20d385aee325f)
+is distributed under the MPL-2.0. The production build includes both licences.
